@@ -1,0 +1,11 @@
+[project]
+name = "map-point-app"
+version = "0.1.0"
+description = "A minimal Flask app with Leaflet+Bootstrap to add and view map points (in-memory storage)."
+requires-python = ">=3.13"
+dependencies = [
+    "Flask>=3.0.0"
+]
+
+[project.scripts]
+map-point-app = "app:main"

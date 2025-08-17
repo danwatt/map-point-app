@@ -1,0 +1,11 @@
+html, body {
+  height: 100%;
+}
+
+.map-container {
+  height: 70vh;
+  min-height: 350px;
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: .25rem;
+}
