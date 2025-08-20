@@ -52,6 +52,8 @@ Conversation Transcript (condensed)
 
 6) Assistant plan for current issue:
    - Create AI.md at repo root including: model/tooling metadata (model name, tools list, OS), current local date/time, and the condensed conversation transcript above.
+7) Can you update this code to pre-populate the built-in database with 15 random points around the Dallas/Fort-Worth Metroplex, with descriptions like "Power outage" or "The lights went out for a few minutes"
+8) Update the Javascript such that on the first load of points, it will zoom to an area just slightly larger than the bounding box of all points that were fetchted.
 
 Key Code Excerpts (for reference)
 - app.py: Flask app with in-memory list guarded by threading.Lock; endpoints / (template), /api/points (GET/POST); main() runs dev server on 0.0.0.0:8000 debug.

@@ -1,6 +1,7 @@
 /* global L */
 (function() {
   const map = L.map('map').setView([20, 0], 2);
+  let isFirstLoad = true;
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -25,6 +26,29 @@
         map.removeLayer(m);
         markers.delete(id);
       }
+    }
+
+    // On first load, zoom to fit all points
+    if (isFirstLoad && markers.size > 0) {
+      zoomToFitAllPoints();
+      isFirstLoad = false;
+    }
+  }
+
+  function zoomToFitAllPoints() {
+    if (markers.size === 0) return;
+
+    if (markers.size === 1) {
+      // If only one point, center on it with a reasonable zoom level
+      const marker = markers.values().next().value;
+      map.setView(marker.getLatLng(), 12);
+    } else {
+      // Create a group of all markers and fit bounds
+      const markerArray = Array.from(markers.values());
+      const group = new L.featureGroup(markerArray);
+      map.fitBounds(group.getBounds(), {
+        padding: [20, 20] // Add 20px padding around the bounding box
+      });
     }
   }
 

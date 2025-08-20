@@ -4,6 +4,14 @@ A minimal Python (Flask) web app that serves a lightweight UI using Bootstrap an
 
 Note: Points are stored in-memory only and will be lost when the server restarts.
 
+![Screenshot](screenshot.png)
+
+### Rationale
+When I came up with this, we had just had a 2 second power outage. My phone was blowing up with notifications
+from appls like Ring and the local Facebook group with people asking if their neighbors
+had lost power. I wanted to see how quickly an app for doing something like that on a map could
+be built with AI.
+
 ## Features
 - Leaflet map with OpenStreetMap tiles
 - Click to select coordinates and submit a labeled point
